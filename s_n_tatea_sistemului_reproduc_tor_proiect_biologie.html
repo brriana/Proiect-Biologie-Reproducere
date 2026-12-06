@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sănătatea Sistemului Reproducător | Grigore Briana-Emilia • XII D</title>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        pearl: '#FAF9F6',
+                        cream: '#F3F1EC',
+                        botanic: {
+                            teal: '#1D5B5C',
+                            tealLight: '#2A7B7C',
+                            tealSoft: '#EBF4F4',
+                            coral: '#D96B66',
+                            coralSoft: '#FDF3F2',
+                            gold: '#C89F65',
+                            goldSoft: '#FAF5EE',
+                            slate: '#1E293B',
+                            muted: '#64748B'
+                        }
+                    },
+                    boxShadow: {
+                        'editorial': '0 20px 40px -15px rgba(29, 91, 92, 0.08), 0 4px 12px -2px rgba(29, 91, 92, 0.03)',
+                        'card-hover': '0 22px 44px -12px rgba(217, 107, 102, 0.12), 0 8px 20px -6px rgba(29, 91, 92, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS pentru animații, glassmorphism, slider și print -->
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+
+        .bg-dot-pattern {
+            background-image: radial-gradient(rgba(29, 91, 92, 0.08) 1px, transparent 1px);
+            background-size: 26px 26px;
+        }
+
+        .glass-nav {
+            background: rgba(250, 249, 246, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(29, 91, 92, 0.09);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+        }
+
+        /* Animații fine la scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+
+        /* Puncte interactive pe schemele geometrice */
+        .node-hotspot {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .node-hotspot:hover .node-halo {
+            r: 24;
+            opacity: 0.35;
+        }
+        .node-hotspot.active .node-core {
+            fill: #D96B66;
+        }
+        .node-hotspot.active .node-halo {
+            stroke: #D96B66;
+            r: 26;
+            opacity: 0.5;
+        }
+
+        /* Range Slider Ciclul Menstrual */
+        input[type="range"].cycle-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, 
+                #D96B66 0%, #D96B66 17.8%, 
+                #2A7B7C 17.8%, #2A7B7C 46.4%, 
+                #C89F65 46.4%, #C89F65 53.5%, 
+                #1D5B5C 53.5%, #1D5B5C 100%);
+            outline: none;
+            cursor: pointer;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.12);
+        }
+
+        input[type="range"].cycle-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 4px solid #1D5B5C;
+            box-shadow: 0 4px 10px rgba(29, 91, 92, 0.28);
+            cursor: grab;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        input[type="range"].cycle-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            border-color: #D96B66;
+        }
+
+        input[type="range"].cycle-slider::-moz-range-thumb {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 4px solid #1D5B5C;
+            box-shadow: 0 4px 10px rgba(29, 91, 92, 0.28);
+            cursor: grab;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .tab-panel {
+            animation: fadeSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1); opacity: 0.65; }
+            50% { transform: scale(1.22); opacity: 0.15; }
+        }
+        .animate-halo {
+            animation: pulseRing 2.8s infinite ease-in-out;
+            transform-origin: center;
+        }
+
+        /* Stiluri pentru imprimare */
+        @media print {
+            header, #reading-progress, #mobile-menu, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #FFFFFF !important;
+            }
+            section {
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
+                page-break-inside: avoid;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-botanic-coral/20 selection:text-botanic-teal">
+
+    <!-- Bară de progres a lecturii sus -->
+    <div class="fixed top-0 left-0 w-full h-1 z-50 bg-transparent no-print">
+        <div id="reading-progress" class="h-full bg-gradient-to-r from-botanic-teal via-botanic-gold to-botanic-coral w-0 transition-all duration-150"></div>
+    </div>
+
+    <!-- Navbar Sticky -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Identitate Proiect -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-botanic-teal to-botanic-tealLight flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg text-botanic-teal tracking-tight block leading-none">Biologie • XII D</span>
+                        <span class="text-[11px] font-medium uppercase tracking-widest text-botanic-muted">Grigore Briana-Emilia</span>
+                    </div>
+                </a>
+
+                <!-- Link-uri Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#rol-echilibru" class="hover:text-botanic-teal transition-colors py-1">Rol & Echilibru</a>
+                    <a href="#ciclu" class="hover:text-botanic-teal transition-colors py-1">Ciclul Menstrual</a>
+                    <a href="#afectiuni" class="hover:text-botanic-teal transition-colors py-1">Dezechilibre</a>
+                    <a href="#preventie" class="hover:text-botanic-teal transition-colors py-1">Igienă & Prevenție</a>
+                    <a href="#quiz" class="hover:text-botanic-teal transition-colors py-1">Mini-Quiz</a>
+                </nav>
+
+                <!-- Buton Imprimare + Meniu Mobil -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-botanic-tealSoft text-botanic-teal border border-botanic-teal/20 text-xs font-semibold hover:bg-botanic-teal hover:text-white transition-all shadow-xs" title="Imprimă sau salvează ca PDF">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>Imprimă Fișa</span>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Deschide meniul" class="lg:hidden p-2.5 rounded-xl text-botanic-teal hover:bg-botanic-teal/5 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meniu Mobil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-lg border-b border-slate-200/80 px-6 py-5 space-y-3 shadow-lg">
+            <a href="#rol-echilibru" class="block py-2 text-base font-medium text-slate-700 hover:text-botanic-coral">1. Rolul și Echilibrul Sistemului Reproducător</a>
+            <a href="#ciclu" class="block py-2 text-base font-medium text-slate-700 hover:text-botanic-coral">2. Dinamica Ciclului Menstrual</a>
+            <a href="#afectiuni" class="block py-2 text-base font-medium text-slate-700 hover:text-botanic-coral">3. Afecțiuni Frecvente și Dezechilibre</a>
+            <a href="#preventie" class="block py-2 text-base font-medium text-slate-700 hover:text-botanic-coral">4. Igienă, Prevenție și Stil de Viață</a>
+            <a href="#quiz" class="block py-2 text-base font-medium text-slate-700 hover:text-botanic-coral">5. Mini-Quiz de Verificare</a>
+            <button onclick="window.print()" class="w-full py-2.5 text-center rounded-xl bg-botanic-teal text-white font-semibold text-sm mt-2">
+                Imprimă Proiectul
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-dot-pattern overflow-hidden">
+        <!-- Accente ambientale subtile -->
+        <div class="absolute top-24 right-[-8%] w-[440px] h-[440px] rounded-full bg-botanic-gold/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-[-8%] w-[420px] h-[420px] rounded-full bg-botanic-teal/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Coloana Stângă: Titlu & Subtitlu Educativ -->
+                <div class="lg:col-span-7 space-y-7 reveal active">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-botanic-gold/40 shadow-xs">
+                        <span class="w-2 h-2 rounded-full bg-botanic-coral"></span>
+                        <span class="text-xs sm:text-sm font-semibold text-botanic-teal tracking-wide">
+                            Proiect la Biologie • Clasa a XII-a D
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-botanic-teal leading-[1.14] tracking-tight">
+                        Sănătatea Sistemului Reproducător: <span class="italic font-normal text-botanic-coral">Echilibru, Funcție și Prevenție</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        Un ghid interactiv de biologie dedicat înțelegerii rolului esențial al sistemului reproducător în organism, a armoniei hormonale și a obiceiurilor sănătoase de prevenție și igienă a vieții.
+                    </p>
+
+                    <!-- Butoane Navigarea Rapidă -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2 no-print">
+                        <a href="#rol-echilibru" class="px-7 py-4 rounded-2xl bg-botanic-teal text-white font-semibold text-sm sm:text-base shadow-lg shadow-botanic-teal/15 hover:bg-botanic-tealLight hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <span>Începe Prezentarea</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <a href="#ciclu" class="px-7 py-4 rounded-2xl bg-white text-botanic-teal border border-slate-200 font-semibold text-sm sm:text-base hover:border-botanic-coral/50 hover:bg-botanic-coralSoft/50 transition-all flex items-center gap-2">
+                            <svg class="w-4 h-4 text-botanic-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>Ciclul Menstrual (28 Zile)</span>
+                        </a>
+                        <a href="#quiz" class="px-6 py-4 rounded-2xl bg-botanic-goldSoft text-amber-900 border border-botanic-gold/30 font-semibold text-sm sm:text-base hover:bg-botanic-gold/20 transition-all">
+                            Mini-Quiz XII
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coloana Dreaptă: Card Academic al Proiectului -->
+                <div class="lg:col-span-5 reveal delay-200 active">
+                    <div class="glass-card rounded-3xl p-7 sm:p-8 shadow-editorial border border-slate-200/80 relative">
+                        <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-botanic-gold">Fișă de Prezentare</span>
+                                <h2 class="font-serif text-2xl font-bold text-botanic-teal mt-0.5">Datele Proiectului</h2>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-botanic-tealSoft text-botanic-teal flex items-center justify-center font-serif font-bold text-lg">
+                                XII
+                            </div>
+                        </div>
+
+                        <dl class="space-y-4 text-sm sm:text-base">
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cream/70 border border-slate-200/60">
+                                <dt class="text-slate-500 font-medium">Autor:</dt>
+                                <dd class="font-bold text-botanic-teal">Grigore Briana-Emilia</dd>
+                            </div>
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cream/70 border border-slate-200/60">
+                                <dt class="text-slate-500 font-medium">Clasa:</dt>
+                                <dd class="font-bold text-slate-800">a XII-a D</dd>
+                            </div>
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cream/70 border border-slate-200/60">
+                                <dt class="text-slate-500 font-medium">Disciplina:</dt>
+                                <dd class="font-bold text-slate-800">Biologie</dd>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-botanic-coralSoft/60 border border-botanic-coral/20">
+                                <dt class="text-xs uppercase tracking-wider text-botanic-coral font-bold mb-1">Tema proiectului:</dt>
+                                <dd class="font-serif font-bold text-botanic-teal text-base">Sănătatea Sistemului Reproducător</dd>
+                            </div>
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-botanic-goldSoft border border-botanic-gold/25">
+                                <dt class="text-amber-900/80 font-medium">An școlar:</dt>
+                                <dd class="font-bold text-amber-950">2026–2027</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECȚIUNEA 1: ROLUL ȘI ECHILIBRUL SISTEMULUI REPRODUCĂTOR -->
+    <section id="rol-echilibru" class="py-20 lg:py-28 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-botanic-coral">Secțiunea I • Bazele Fiziologice</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-botanic-teal mt-2 mb-4">
+                    Rolul și Echilibrul Sistemului Reproducător
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Explorați cele trei componente esențiale ale organizării și reglării endocrine, folosind schemele interactive de mai jos.
+                </p>
+            </div>
+
+            <!-- Selector Tab-uri -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal no-print">
+                <button onclick="switchRoleTab('feminin')" id="role-btn-feminin" class="role-tab-btn px-6 py-3.5 rounded-2xl font-semibold text-sm transition-all bg-botanic-teal text-white shadow-md">
+                    1. Sistemul Reproducător Feminin
+                </button>
+                <button onclick="switchRoleTab('masculin')" id="role-btn-masculin" class="role-tab-btn px-6 py-3.5 rounded-2xl font-semibold text-sm transition-all bg-cream text-slate-600 hover:bg-slate-200/70">
+                    2. Sistemul Reproducător Masculin
+                </button>
+                <button onclick="switchRoleTab('endocrin')" id="role-btn-endocrin" class="role-tab-btn px-6 py-3.5 rounded-2xl font-semibold text-sm transition-all bg-cream text-slate-600 hover:bg-slate-200/70">
+                    3. Reglarea Neuro-Endocrină
+                </button>
+            </div>
+
+            <!-- TAB 1: SISTEMUL REPRODUCĂTOR FEMININ (Schemă geometrică abstractă) -->
+            <div id="role-panel-feminin" class="role-panel tab-panel">
+                <div class="grid lg:grid-cols-12 gap-8 items-center bg-cream/60 rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-editorial">
+                    <!-- Schemă Geometrică Stilizată -->
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <div class="w-full max-w-md bg-white rounded-2xl p-6 shadow-xs border border-slate-100">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block text-center mb-3">
+                                Schemă Conceptuală • Selectați un nod funcțional
+                            </span>
+                            <svg viewBox="0 0 400 290" class="w-full h-auto" role="img" aria-label="Schemă conceptuală a sistemului reproducător feminin">
+                                <!-- Cercuri concentrice decorative de fundal -->
+                                <circle cx="200" cy="145" r="115" fill="none" stroke="#EBF4F4" stroke-width="2" stroke-dasharray="6 6"/>
+                                <circle cx="200" cy="145" r="75" fill="none" stroke="#FDF3F2" stroke-width="2"/>
+
+                                <!-- Linii de conexiune funcțională -->
+                                <line x1="85" y1="145" x2="155" y2="95" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="315" y1="145" x2="245" y2="95" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="155" y1="95" x2="200" y2="175" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="245" y1="95" x2="200" y2="175" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+
+                                <!-- Formă geometrică centrală stilizată (Uter - rol gestativ) -->
+                                <polygon points="168,140 232,140 212,210 188,210" rx="12" fill="#FDF3F2" stroke="#D96B66" stroke-width="2.5" stroke-linejoin="round"/>
+                                <text x="200" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#1D5B5C">Uter</text>
+
+                                <!-- Noduri geometrice Trompe Uterine -->
+                                <rect x="132" y="75" width="46" height="32" rx="16" fill="#FAF5EE" stroke="#C89F65" stroke-width="2"/>
+                                <rect x="222" y="75" width="46" height="32" rx="16" fill="#FAF5EE" stroke="#C89F65" stroke-width="2"/>
+                                <text x="200" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">Trompe uterine</text>
+
+                                <!-- Noduri geometrice Ovare -->
+                                <circle cx="85" cy="145" r="24" fill="#EBF4F4" stroke="#1D5B5C" stroke-width="2.5"/>
+                                <circle cx="315" cy="145" r="24" fill="#EBF4F4" stroke="#1D5B5C" stroke-width="2.5"/>
+                                <text x="85" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#1D5B5C">Ovar</text>
+                                <text x="315" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#1D5B5C">Ovar</text>
+
+                                <!-- HOTSPOTS INTERACTIVE -->
+                                <!-- 1. Ovare -->
+                                <g class="node-hotspot active" onclick="selectRoleNode('feminin', 'ovare', this)" transform="translate(85, 145)">
+                                    <circle class="node-halo animate-halo" r="20" fill="none" stroke="#1D5B5C" stroke-width="2"/>
+                                    <circle class="node-core" r="9" fill="#1D5B5C" stroke="#FFF" stroke-width="2"/>
+                                </g>
+                                <!-- 2. Trompe Uterine -->
+                                <g class="node-hotspot" onclick="selectRoleNode('feminin', 'trompe', this)" transform="translate(245, 91)">
+                                    <circle class="node-halo animate-halo" r="20" fill="none" stroke="#1D5B5C" stroke-width="2"/>
+                                    <circle class="node-core" r="9" fill="#1D5B5C" stroke="#FFF" stroke-width="2"/>
+                                </g>
+                                <!-- 3. Uter -->
+                                <g class="node-hotspot" onclick="selectRoleNode('feminin', 'uter', this)" transform="translate(200, 172)">
+                                    <circle class="node-halo animate-halo" r="20" fill="none" stroke="#1D5B5C" stroke-width="2"/>
+                                    <circle class="node-core" r="9" fill="#1D5B5C" stroke="#FFF" stroke-width="2"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Panou Explicativ -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <span id="fem-node-badge" class="inline-block px-3.5 py-1 rounded-full bg-botanic-tealSoft text-botanic-teal text-xs font-bold uppercase tracking-wider">
+                            Glandă Mixtă
+                        </span>
+                        <h3 id="fem-node-title" class="font-serif text-2xl sm:text-3xl font-bold text-botanic-teal">
+                            Ovarele — Rol Endocrin și Formarea Gameților
+                        </h3>
+                        <p id="fem-node-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Ovarele sunt glande mixte care îndeplinesc două funcții majore: <strong>funcția endocrină</strong> (secreția hormonilor estrogeni și progesteron, esențiali pentru dezvoltarea armonioasă a organismului, sănătatea oaselor și reglarea ciclului menstrual) și <strong>funcția gametogenă</strong> (maturarea celulelor reproducătoare feminine).
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                                <span class="text-xs font-bold text-botanic-teal uppercase block mb-1">Rol în Organism</span>
+                                <p id="fem-node-role" class="text-xs text-slate-600 leading-relaxed">Estrogenii susțin dezvoltarea caracterelor sexuale secundare, echilibrul metabolic și densitatea osoasă.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                                <span class="text-xs font-bold text-botanic-coral uppercase block mb-1">De reținut pentru Bacalaureat</span>
+                                <p id="fem-node-note" class="text-xs text-slate-600 leading-relaxed">Activitatea ovarelor este coordonată permanent de hormonii hipofizari FSH și LH.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: SISTEMUL REPRODUCĂTOR MASCULIN (Schemă geometrică abstractă) -->
+            <div id="role-panel-masculin" class="role-panel tab-panel hidden">
+                <div class="grid lg:grid-cols-12 gap-8 items-center bg-cream/60 rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-editorial">
+                    <!-- Schemă Geometrică Stilizată Masculin -->
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <div class="w-full max-w-md bg-white rounded-2xl p-6 shadow-xs border border-slate-100">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block text-center mb-3">
+                                Schemă Conceptuală • Selectați un nod funcțional
+                            </span>
+                            <svg viewBox="0 0 400 290" class="w-full h-auto" role="img" aria-label="Schemă conceptuală a sistemului reproducător masculin">
+                                <!-- Cerc decorativ de fundal -->
+                                <circle cx="200" cy="145" r="112" fill="none" stroke="#EBF4F4" stroke-width="2" stroke-dasharray="6 6"/>
+
+                                <!-- Traseu funcțional -->
+                                <path d="M 110 190 L 150 120 L 250 120 L 290 190" fill="none" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="200" y1="75" x2="200" y2="120" stroke="#CBD5E1" stroke-width="3"/>
+
+                                <!-- Glande Anexe (sus centru) -->
+                                <rect x="145" y="48" width="110" height="36" rx="18" fill="#FAF5EE" stroke="#C89F65" stroke-width="2.5"/>
+                                <text x="200" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">Glande anexe</text>
+
+                                <!-- Căi Spermatice (mijloc) -->
+                                <rect x="130" y="104" width="140" height="34" rx="17" fill="#FDF3F2" stroke="#D96B66" stroke-width="2"/>
+                                <text x="200" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#9F3A36">Căi spermatice</text>
+
+                                <!-- Testicule (jos stânga/dreapta) -->
+                                <circle cx="110" cy="195" r="28" fill="#EBF4F4" stroke="#1D5B5C" stroke-width="2.5"/>
+                                <circle cx="290" cy="195" r="28" fill="#EBF4F4" stroke="#1D5B5C" stroke-width="2.5"/>
+                                <text x="110" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#1D5B5C">Testicul</text>
+                                <text x="290" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#1D5B5C">Testicul</text>
+
+                                <!-- HOTSPOTS MASCULIN -->
+                                <!-- 1. Testicule -->
+                                <g class="node-hotspot active" onclick="selectRoleNode('masculin', 'testicule', this)" transform="translate(110, 195)">
+                                    <circle class="node-halo animate-halo" r="20" fill="none" stroke="#1D5B5C" stroke-width="2"/>
+                                    <circle class="node-core" r="9" fill="#1D5B5C" stroke="#FFF" stroke-width="2"/>
+                                </g>
+                                <!-- 2. Căi Spermatice -->
+                                <g class="node-hotspot" onclick="selectRoleNode('masculin', 'cai', this)" transform="translate(200, 121)">
+                                    <circle class="node-halo animate-halo" r="20" fill="none" stroke="#1D5B5C" stroke-width="2"/>
+                                    <circle class="node-core" r="9" fill="#1D5B5C" stroke="#FFF" stroke-width="2"/>
+                                </g>
+                                <!-- 3. Glande Anexe -->
+                                <g class="node-hotspot" onclick="selectRoleNode('masculin', 'glande', this)" transform="translate(200, 66)">
+                                    <circle class="node-halo animate-halo" r="20" fill="none" stroke="#1D5B5C" stroke-width="2"/>
+                                    <circle class="node-core" r="9" fill="#1D5B5C" stroke="#FFF" stroke-width="2"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Panou Explicativ Masculin -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <span id="masc-node-badge" class="inline-block px-3.5 py-1 rounded-full bg-botanic-tealSoft text-botanic-teal text-xs font-bold uppercase tracking-wider">
+                            Glandă Mixtă
+                        </span>
+                        <h3 id="masc-node-title" class="font-serif text-2xl sm:text-3xl font-bold text-botanic-teal">
+                            Testiculele — Secreția de Testosteron și Spermatogeneza
+                        </h3>
+                        <p id="masc-node-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Testiculele sunt glande mixte cu rol dublu: <strong>endocrin</strong> (celulele interstițiale Leydig produc testosteron, hormonul responsabil pentru dezvoltarea masei musculare, a sistemului osos și a caracterelor sexuale masculine) și <strong>exocrin</strong> (formarea gameților masculini în tubii seminiferi).
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                                <span class="text-xs font-bold text-botanic-teal uppercase block mb-1">Echilibru Fiziologic</span>
+                                <p id="masc-node-role" class="text-xs text-slate-600 leading-relaxed">Funcționarea optimă necesită o temperatură cu 2–3°C mai scăzută decât temperatura internă a corpului.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+                                <span class="text-xs font-bold text-botanic-coral uppercase block mb-1">De reținut pentru Bacalaureat</span>
+                                <p id="masc-node-note" class="text-xs text-slate-600 leading-relaxed">Hormonul hipofizar LH stimulează secreția de testosteron, iar FSH susține spermatogeneza.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: REGLAREA NEURO-ENDOCRINĂ -->
+            <div id="role-panel-endocrin" class="role-panel tab-panel hidden">
+                <div class="bg-cream/60 rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-editorial">
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <span class="text-xs font-bold uppercase tracking-wider text-botanic-gold">Axa Hipotalamus → Hipofiză → Gonade</span>
+                        <h3 class="font-serif text-2xl font-bold text-botanic-teal mt-1">Cum comunică sistemul nervos cu glandele endocrine?</h3>
+                    </div>
+
+                    <div class="grid lg:grid-cols-3 gap-6 items-stretch">
+                        <!-- Etaj 1: Hipotalamus -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-lg bg-botanic-goldSoft text-amber-900 text-xs font-bold">1. Centru de Comandă</span>
+                                    <span class="text-xs font-mono font-bold text-slate-400">GnRH</span>
+                                </div>
+                                <h4 class="font-serif text-xl font-bold text-botanic-teal mb-2">Hipotalamusul</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Parte a sistemului nervos central (diencefal), hipotalamusul integrează semnalele din organism (stres, somn, nutriție) și secretă <strong>hormonul eliberator de gonadotropine (GnRH)</strong>, care acționează asupra hipofizei.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-botanic-teal flex items-center justify-between">
+                                <span>Trimite semnal spre Hipofiză</span>
+                                <span>→</span>
+                            </div>
+                        </div>
+
+                        <!-- Etaj 2: Hipofiza -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-lg bg-botanic-tealSoft text-botanic-teal text-xs font-bold">2. Glanda Hipofiză</span>
+                                    <span class="text-xs font-mono font-bold text-slate-400">FSH & LH</span>
+                                </div>
+                                <h4 class="font-serif text-xl font-bold text-botanic-teal mb-2">Adenohipofiza (Lobul Anterior)</h4>
+                                <ul class="text-sm text-slate-600 space-y-2 leading-relaxed">
+                                    <li><strong>FSH (Hormonul foliculostimulant):</strong> Stimulează maturarea foliculilor ovarieni și formarea gameților.</li>
+                                    <li><strong>LH (Hormonul luteinizant):</strong> Declanșează ovulația și stimulează secreția de progesteron și testosteron.</li>
+                                </ul>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-botanic-coral flex items-center justify-between">
+                                <span>Reglare prin Feedback Negativ</span>
+                                <span>⇄</span>
+                            </div>
+                        </div>
+
+                        <!-- Etaj 3: Gonadele -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-lg bg-botanic-coralSoft text-botanic-coral text-xs font-bold">3. Gonadele</span>
+                                    <span class="text-xs font-mono font-bold text-slate-400">Hormoni</span>
+                                </div>
+                                <h4 class="font-serif text-xl font-bold text-botanic-teal mb-2">Ovarele și Testiculele</h4>
+                                <ul class="text-sm text-slate-600 space-y-2 leading-relaxed">
+                                    <li><strong>Estrogenii:</strong> Dezvoltă caracterele sexuale feminine și refac mucoasa uterină.</li>
+                                    <li><strong>Progesteronul:</strong> Menține echilibrul mucoasei uterine în a doua parte a ciclului.</li>
+                                    <li><strong>Testosteronul:</strong> Susține dezvoltarea musculară, osoasă și spermatogeneza.</li>
+                                </ul>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-emerald-700 flex items-center justify-between">
+                                <span>Menținerea Homeostaziei</span>
+                                <span>✓</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECȚIUNEA 2: DINAMICA CICLULUI MENSTRUAL (ZILELE 1–28) -->
+    <section id="ciclu" class="py-20 lg:py-28 bg-pearl relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-botanic-coral">Secțiunea II • Ritm Biologic Lunar</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-botanic-teal mt-2 mb-4">
+                    Dinamica Ciclului Menstrual (Zilele 1–28)
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Folosiți cursorul de mai jos pentru a urmări modul în care hormonii coordonează cele 4 etape ale unui ciclu fiziologic standard de 28 de zile.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-editorial border border-slate-200/80 reveal">
+                
+                <!-- Control Slider & Butoane Etape -->
+                <div class="mb-10">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-medium text-slate-500">Ziua selectată:</span>
+                            <span id="cycle-day-badge" class="px-4 py-1.5 rounded-xl bg-botanic-teal text-white font-bold text-lg shadow-xs">
+                                Ziua 14
+                            </span>
+                            <span id="cycle-stage-pill" class="px-3.5 py-1.5 rounded-xl bg-botanic-goldSoft text-amber-900 font-semibold text-xs sm:text-sm border border-botanic-gold/30">
+                                Ovulația
+                            </span>
+                        </div>
+
+                        <!-- Butoane rapide cele 4 etape -->
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button onclick="setCycleDay(3)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-botanic-coralSoft text-botanic-coral hover:bg-botanic-coral hover:text-white transition-colors">
+                                1. Etapa menstruală
+                            </button>
+                            <button onclick="setCycleDay(10)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-botanic-tealSoft text-botanic-teal hover:bg-botanic-teal hover:text-white transition-colors">
+                                2. Etapa proliferativă
+                            </button>
+                            <button onclick="setCycleDay(14)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-botanic-goldSoft text-amber-900 hover:bg-botanic-gold hover:text-white transition-colors">
+                                3. Ovulația
+                            </button>
+                            <button onclick="setCycleDay(22)" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-700 hover:text-white transition-colors">
+                                4. Etapa secretorie
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Slider -->
+                    <div class="relative pt-2 pb-3">
+                        <input type="range" id="cycle-slider" min="1" max="28" value="14" class="cycle-slider" aria-label="Selectează ziua ciclului menstrual între 1 și 28">
+                        <div class="flex justify-between text-[11px] font-semibold text-slate-400 mt-2 px-1">
+                            <span>Ziua 1</span>
+                            <span>Ziua 7</span>
+                            <span>Ziua 14 (Ovulația)</span>
+                            <span>Ziua 21</span>
+                            <span>Ziua 28</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Grafic SVG & Explicație Clară -->
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                    
+                    <!-- Stânga: Grafic SVG Curat cu Curbele Hormonale -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/70 flex flex-col justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <h3 class="font-serif text-lg font-bold text-botanic-teal">Variația Hormonilor pe Parcursul Lunii</h3>
+                            <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D96B66]"></span>FSH / LH</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2A7B7C]"></span>Estrogeni</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C89F65]"></span>Progesteron</span>
+                            </div>
+                        </div>
+
+                        <div class="relative w-full">
+                            <svg viewBox="0 0 560 190" class="w-full h-auto overflow-visible">
+                                <!-- Zone colorate discret pentru cele 4 etape -->
+                                <rect x="0" y="10" width="100" height="160" fill="#D96B66" opacity="0.06"/>
+                                <rect x="100" y="10" width="160" height="160" fill="#2A7B7C" opacity="0.05"/>
+                                <rect x="260" y="10" width="40" height="160" fill="#C89F65" opacity="0.14"/>
+                                <rect x="300" y="10" width="260" height="160" fill="#1D5B5C" opacity="0.05"/>
+
+                                <!-- Linii ghidaj -->
+                                <line x1="0" y1="50" x2="560" y2="50" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+                                <line x1="0" y1="110" x2="560" y2="110" stroke="#E2E8F0" stroke-dasharray="4 4"/>
+                                <line x1="0" y1="170" x2="560" y2="170" stroke="#CBD5E1"/>
+
+                                <!-- Curba Estrogeni -->
+                                <path d="M 0 145 Q 140 135, 240 48 Q 275 85, 310 115 Q 410 72, 480 95 Q 530 130, 560 145" fill="none" stroke="#2A7B7C" stroke-width="3" stroke-linecap="round"/>
+
+                                <!-- Curba FSH / LH -->
+                                <path d="M 0 150 L 235 146 Q 262 138, 280 24 Q 298 138, 325 148 L 560 152" fill="none" stroke="#D96B66" stroke-width="3" stroke-linecap="round"/>
+
+                                <!-- Curba Progesteron -->
+                                <path d="M 0 162 L 280 160 Q 340 145, 420 44 Q 490 56, 560 158" fill="none" stroke="#C89F65" stroke-width="3" stroke-linecap="round"/>
+
+                                <!-- Indicator vertical ziua selectată -->
+                                <line id="chart-cursor-line" x1="280" y1="8" x2="280" y2="170" stroke="#1D5B5C" stroke-width="2.5" stroke-dasharray="3 2"/>
+                                <circle id="chart-cursor-dot" cx="280" cy="24" r="5.5" fill="#D96B66" stroke="#FFFFFF" stroke-width="2"/>
+                            </svg>
+                        </div>
+
+                        <!-- Indicator Nivel de Energie & Stare Fiziologică -->
+                        <div class="mt-4 pt-4 border-t border-slate-100 grid sm:grid-cols-2 gap-4">
+                            <div class="p-3.5 rounded-xl bg-cream/70 border border-slate-200/60">
+                                <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                                    <span>Nivel estimat de energie</span>
+                                    <span id="energy-label" class="text-botanic-teal font-bold">Ridicat</span>
+                                </div>
+                                <div class="h-2.5 rounded-full bg-slate-200/80 overflow-hidden">
+                                    <div id="energy-bar" class="h-full bg-gradient-to-r from-botanic-teal to-botanic-gold transition-all duration-300 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-botanic-tealSoft/60 border border-botanic-teal/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-botanic-teal block">Stare Fiziologică</span>
+                                    <span id="physio-state-label" class="text-xs font-semibold text-slate-700">Echilibru optim & vitalitate</span>
+                                </div>
+                                <span class="w-3 h-3 rounded-full bg-botanic-teal"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dreapta: Explicație pe înțelesul colegilor de clasă -->
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/70 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span id="cycle-days-range" class="text-xs font-bold uppercase tracking-wider text-botanic-coral">Zilele 13 – 15</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-cream text-slate-700">Ciclu standard: 28 zile</span>
+                            </div>
+
+                            <h3 id="cycle-stage-title" class="font-serif text-2xl font-bold text-botanic-teal">
+                                3. Ovulația
+                            </h3>
+
+                            <p id="cycle-stage-desc" class="text-sm text-slate-600 leading-relaxed">
+                                În jurul zilei a 14-a, nivelul ridicat de estrogeni stimulează hipofiza să elibereze o cantitate mare de hormon luteinizant (LH). Sub acțiunea acestuia, ovarul eliberează ovulul matur, care este preluat de trompa uterină.
+                            </p>
+
+                            <div class="p-4 rounded-xl bg-cream/70 border border-slate-200/70 space-y-2">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-botanic-teal">Ce se întâmplă în organism:</h4>
+                                <ul id="cycle-stage-bullets" class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                                    <li>Vârful hormonilor FSH și LH declanșează eliberarea celulei reproducătoare.</li>
+                                    <li>Nivelul de estrogeni atinge valoarea maximă a lunii.</li>
+                                    <li>Organismul are un tonus fizic și psihic crescut.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="pt-5 mt-5 border-t border-slate-100 text-xs text-slate-500">
+                            <strong>Notă de manual:</strong> Durata ciclului menstrual poate varia natural între 21 și 35 de zile de la o persoană la alta.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECȚIUNEA 3: AFECȚIUNI FRECVENTE ȘI DEZECHILIBRE -->
+    <section id="afectiuni" class="py-20 lg:py-28 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-botanic-coral">Secțiunea III • Informare și Prevenție</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-botanic-teal mt-2 mb-4">
+                    Afecțiuni Frecvente și Dezechilibre
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Cunoașterea modului în care factorii hormonali, infecțioși sau stilul de viață influențează sănătatea ne ajută să prevenim aceste dezechilibre.
+                </p>
+            </div>
+
+            <!-- Filtre Categorii -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-12 reveal no-print">
+                <button onclick="filterConditions('toate', this)" class="cond-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-botanic-teal text-white shadow-xs transition-all">
+                    Toate (6)
+                </button>
+                <button onclick="filterConditions('hormonal', this)" class="cond-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-cream text-slate-600 hover:bg-slate-200/70 transition-all">
+                    Dezechilibre hormonale
+                </button>
+                <button onclick="filterConditions('infectii', this)" class="cond-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-cream text-slate-600 hover:bg-slate-200/70 transition-all">
+                    Infecții ușor de prevenit
+                </button>
+                <button onclick="filterConditions('stil', this)" class="cond-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-cream text-slate-600 hover:bg-slate-200/70 transition-all">
+                    Stil de viață
+                </button>
+            </div>
+
+            <!-- Grid Carduri -->
+            <div id="conditions-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Populat din JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECȚIUNEA 4: IGIENĂ, PREVENȚIE ȘI STIL DE VIAȚĂ SĂNĂTOS -->
+    <section id="preventie" class="py-20 lg:py-28 bg-pearl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-botanic-coral">Secțiunea IV • Obiceiuri Sănătoase</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-botanic-teal mt-2 mb-4">
+                    Igienă, Prevenție și Stil de Viață Sănătos
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Menținerea sănătății sistemului reproducător se bazează pe patru reguli fundamentale de îngrijire zilnică și prevenție medicală.
+                </p>
+            </div>
+
+            <!-- 4 Carduri Moderne cu Reguli Esențiale -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 reveal">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-card-hover transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-botanic-tealSoft text-botanic-teal flex items-center justify-center mb-5 font-serif font-bold text-xl">
+                        01
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-botanic-teal mb-2.5">Igiena zilnică blândă</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Utilizarea produselor delicate, fără parfum puternic, care respectă pH-ul natural al pielii și al mucoaselor, alături de lenjerie din bumbac respirabil.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-card-hover transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-botanic-goldSoft text-amber-900 flex items-center justify-center mb-5 font-serif font-bold text-xl">
+                        02
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-botanic-teal mb-2.5">Alimentație și hidratare</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Un meniu bogat în fructe, legume, proteine de calitate, fier, zinc și acizi grași Omega-3, susținut de un consum zilnic optim de apă (1,5–2 litri).
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-card-hover transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-botanic-coralSoft text-botanic-coral flex items-center justify-center mb-5 font-serif font-bold text-xl">
+                        03
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-botanic-teal mb-2.5">Somn și gestionarea stresului</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Respectarea celor 7–8 ore de somn pe noapte și a pauzelor de relaxare menține echilibrul axei hipotalamo-hipofizare și previne fluctuațiile hormonale.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-card-hover transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-5 font-serif font-bold text-xl">
+                        04
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-botanic-teal mb-2.5">Control medical și prevenție</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Vizitele medicale periodice de rutină, informarea din surse științifice sigure și vaccinarea preventivă recomandată de medic protejează sănătatea pe termen lung.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Checklist Interactiv: Ghidul Meu de Sănătate și Prevenție -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-editorial border border-slate-200/80 reveal">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-botanic-tealSoft text-botanic-teal text-xs font-bold uppercase tracking-wider">
+                            Autoevaluare Obiceiuri
+                        </span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-botanic-teal">
+                            Ghidul Meu de Sănătate și Prevenție
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Bifează cele 6 obiceiuri sănătoase pe care le aplici în viața de zi cu zi pentru a-ți evalua scorul de prevenție.
+                        </p>
+
+                        <div class="p-5 rounded-2xl bg-cream/80 border border-slate-200/80 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Progresul Tău</span>
+                                <span id="guide-score-text" class="text-xl font-serif font-bold text-botanic-teal">0 / 6 (0%)</span>
+                            </div>
+                            <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+                                <div id="guide-progress-bar" class="h-full bg-gradient-to-r from-botanic-teal to-botanic-coral w-0 transition-all duration-500 rounded-full"></div>
+                            </div>
+                            <p id="guide-feedback" class="text-xs text-slate-600 leading-relaxed pt-1">
+                                Începe prin a bifa obiceiurile pe care le respecți deja!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-3.5" id="healthy-habits-list">
+                        <!-- Cele 6 obiceiuri sunt generate din JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECȚIUNEA 5: MINI-QUIZ DE VERIFICARE A CUNOȘTINȚELOR (CLASA A XII-A) -->
+    <section id="quiz" class="py-20 lg:py-28 bg-white border-t border-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-botanic-coral">Secțiunea V • Verificarea Cunoștințelor</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-botanic-teal mt-2 mb-3">
+                    Mini-Quiz: Biologie — Clasa a XII-a
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    6 întrebări grilă recapitulative bazate pe noțiunile prezentate în proiect.
+                </p>
+            </div>
+
+            <div id="quiz-container" class="glass-card rounded-3xl p-6 sm:p-10 shadow-editorial border border-slate-200/90 reveal">
+                <!-- Quiz randat dinamic din JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER ELEGANT CU CREDITELE PROIECTULUI -->
+    <footer class="bg-botanic-teal text-white pt-14 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/15">
+                <div class="space-y-2 max-w-xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-botanic-gold">Proiect Școlar • Disciplina Biologie</span>
+                    <h3 class="font-serif text-2xl font-bold text-white">Sănătatea Sistemului Reproducător</h3>
+                    <p class="text-sm text-slate-200/85 leading-relaxed">
+                        Material educațional realizat pentru orele de Biologie, clasa a XII-a, dedicat înțelegerii echilibrului endocrin și a prevenției medicale.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white/10 border border-white/15 text-sm space-y-1 shrink-0">
+                    <p><span class="text-slate-300">Elevă:</span> <strong class="text-white">Grigore Briana-Emilia</strong></p>
+                    <p><span class="text-slate-300">Clasa:</span> <strong class="text-white">a XII-a D</strong></p>
+                    <p><span class="text-slate-300">An școlar:</span> <strong class="text-botanic-gold">2026–2027</strong></p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-200">
+                <p class="font-semibold text-white">
+                    Grigore Briana-Emilia • Clasa a XII-a D • Proiect Biologie 2026–2027
+                </p>
+                <a href="#hero" class="text-botanic-gold hover:underline no-print">Înapoi sus ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DETALII AFECȚIUNE (CURAT ȘI EDUCATIV) -->
+    <div id="condition-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeConditionModal()" aria-label="Închide fereastra" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream text-slate-600 hover:bg-botanic-coral hover:text-white flex items-center justify-center transition-colors font-bold">
+                ✕
+            </button>
+            <div id="condition-modal-body" class="space-y-5">
+                <!-- Populat dinamic -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ==========================================
+        // 1. BARĂ DE PROGRES & MENIU MOBIL
+        // ==========================================
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('reading-progress').style.width = `${progress}%`;
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ==========================================
+        // 2. ANIMAȚII LA SCROLL
+        // ==========================================
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ==========================================
+        // 3. SECȚIUNEA 1: TAB-URI & SCHEME GEOMETRICE
+        // ==========================================
+        const roleNodesData = {
+            feminin: {
+                ovare: {
+                    badge: 'Glandă Mixtă',
+                    title: 'Ovarele — Rol Endocrin și Formarea Gameților',
+                    desc: 'Ovarele sunt glande mixte care îndeplinesc două funcții majore: <strong>funcția endocrină</strong> (secreția hormonilor estrogeni și progesteron, esențiali pentru dezvoltarea armonioasă a organismului, sănătatea oaselor și reglarea ciclului menstrual) și <strong>funcția gametogenă</strong> (maturarea celulelor reproducătoare feminine).',
+                    role: 'Estrogenii susțin dezvoltarea caracterelor sexuale secundare, echilibrul metabolic și densitatea osoasă.',
+                    note: 'Activitatea ovarelor este coordonată permanent de hormonii hipofizari FSH și LH.'
+                },
+                trompe: {
+                    badge: 'Cale de Transport',
+                    title: 'Trompele Uterine — Legătura Funcțională',
+                    desc: 'Trompele uterine asigură legătura funcțională dintre ovare și uter. După ovulație, acestea preiau celula reproducătoare feminină și o conduc treptat spre cavitatea uterină, fiind și locul în care se poate produce fecundația.',
+                    role: 'Asigură un mediu protector și transportul coordonat al gameților către uter.',
+                    note: 'Sănătatea lor este protejată prin igienă corespunzătoare și prevenirea infecțiilor pelvine.'
+                },
+                uter: {
+                    badge: 'Organ Musculos',
+                    title: 'Uterul — Dezvoltarea Organismului',
+                    desc: 'Uterul este un organ musculos, cavitar, a cărui mucoasă internă (endometrul) se reînnoiește ciclic sub influența hormonilor ovarieni. Rolul său principal este de a găzdui și hrăni viitorul organism în timpul dezvoltării intrauterine.',
+                    role: 'Mucoasa uterină răspunde direct la echilibrul dintre estrogeni și progesteron.',
+                    note: 'În absența sarcinii, stratul superficial al mucoasei se elimină fiziologic la finalul ciclului.'
+                }
+            },
+            masculin: {
+                testicule: {
+                    badge: 'Glandă Mixtă',
+                    title: 'Testiculele — Secreția de Testosteron și Spermatogeneza',
+                    desc: 'Testiculele sunt glande mixte cu rol dublu: <strong>endocrin</strong> (celulele interstițiale Leydig produc testosteron, hormonul responsabil pentru dezvoltarea masei musculare, a sistemului osos și a caracterelor sexuale masculine) și <strong>exocrin</strong> (formarea gameților masculini în tubii seminiferi).',
+                    role: 'Funcționarea optimă necesită o temperatură cu 2–3°C mai scăzută decât temperatura internă a corpului.',
+                    note: 'Hormonul hipofizar LH stimulează secreția de testosteron, iar FSH susține spermatogeneza.'
+                },
+                cai: {
+                    badge: 'Transport și Maturare',
+                    title: 'Căile Spermatice — Maturarea Gameților',
+                    desc: 'Reprezintă un sistem de conducte (începând cu epididimul și continuând cu canalul deferent) în care celulele reproducătoare masculine își definitivează maturarea, își dobândesc mobilitatea și sunt transportate în siguranță.',
+                    role: 'Asigură depozitarea temporară și transportul controlat al gameților.',
+                    note: 'Hidratarea adecvată și evitarea sedentarismului susțin circulația și sănătatea pelvină.'
+                },
+                glande: {
+                    badge: 'Secreții Protectoare',
+                    title: 'Glandele Anexe — Rol Nutritiv și Protector',
+                    desc: 'Veziculele seminale și prostata sunt glande anexe care produc secreții bogate în substanțe nutritive (precum fructoza) și compuși cu rol protector, esențiale pentru viabilitatea și mobilitatea gameților masculini.',
+                    role: 'Contribuie la menținerea unui pH echilibrat și la hrănirea celulelor reproducătoare.',
+                    note: 'Controalele medicale periodice și hidratarea susțin buna funcționare a glandelor anexe.'
+                }
+            }
+        };
+
+        function switchRoleTab(tabKey) {
+            document.querySelectorAll('.role-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-botanic-teal', 'text-white', 'shadow-md');
+                btn.classList.add('bg-cream', 'text-slate-600');
+            });
+            const activeBtn = document.getElementById(`role-btn-${tabKey}`);
+            activeBtn.classList.remove('bg-cream', 'text-slate-600');
+            activeBtn.classList.add('bg-botanic-teal', 'text-white', 'shadow-md');
+
+            document.querySelectorAll('.role-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`role-panel-${tabKey}`).classList.remove('hidden');
+        }
+
+        function selectRoleNode(group, nodeKey, el) {
+            const svg = el.closest('svg');
+            svg.querySelectorAll('.node-hotspot').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+
+            const data = roleNodesData[group][nodeKey];
+            const prefix = group === 'feminin' ? 'fem' : 'masc';
+
+            document.getElementById(`${prefix}-node-badge`).textContent = data.badge;
+            document.getElementById(`${prefix}-node-title`).textContent = data.title;
+            document.getElementById(`${prefix}-node-desc`).innerHTML = data.desc;
+            document.getElementById(`${prefix}-node-role`).textContent = data.role;
+            document.getElementById(`${prefix}-node-note`).textContent = data.note;
+        }
+
+        // ==========================================
+        // 4. SECȚIUNEA 2: SIMULATOR CICLU MENSTRUAL
+        // ==========================================
+        const cycleSlider = document.getElementById('cycle-slider');
+
+        function updateCycleView(day) {
+            day = parseInt(day, 10);
+            document.getElementById('cycle-day-badge').textContent = `Ziua ${day}`;
+
+            const xPos = ((day - 1) / 27) * 560;
+            const cursorLine = document.getElementById('chart-cursor-line');
+            const cursorDot = document.getElementById('chart-cursor-dot');
+            cursorLine.setAttribute('x1', xPos);
+            cursorLine.setAttribute('x2', xPos);
+            cursorDot.setAttribute('cx', xPos);
+
+            let stagePill, daysRange, title, desc, bullets, energyLabel, energyPct, physioState, dotY;
+
+            if (day <= 5) {
+                stagePill = 'Etapa menstruală';
+                daysRange = 'Zilele 1 – 5';
+                title = '1. Etapa menstruală';
+                desc = 'În absența sarcinii, nivelul hormonilor estrogeni și progesteron scade, iar mucoasa uterină superficială se elimină fiziologic. Este începutul unui nou ciclu lunar, în care organismul are nevoie de odihnă și hidratare.';
+                bullets = [
+                    'Nivelurile de estrogeni și progesteron sunt scăzute.',
+                    'Hipofiza începe treptat să secrete FSH pentru a pregăti un nou ciclu.',
+                    'Sunt recomandate odihna, alimentele bogate în fier și hidratarea.'
+                ];
+                energyLabel = 'Scăzut – Moderat';
+                energyPct = 40;
+                physioState = 'Nevoie de odihnă și refacere';
+                dotY = 150;
+            } else if (day <= 12) {
+                stagePill = 'Etapa proliferativă';
+                daysRange = 'Zilele 6 – 12';
+                title = '2. Etapa proliferativă';
+                desc = 'Sub acțiunea hormonului hipofizar FSH, în ovar se dezvoltă un folicul ovarian care secretă tot mai mulți <strong>estrogeni</strong>. Acești hormoni refac și îngroașă mucoasa uterină, crescând totodată nivelul de energie și concentrare.';
+                bullets = [
+                    'Crește treptat secreția de estrogeni la nivel ovarian.',
+                    'Mucoasa uterină se regenerează și se pregătește pentru eventuala nidație.',
+                    'Nivelul de energie și capacitatea de concentrare sunt în creștere.'
+                ];
+                energyLabel = 'În creștere';
+                energyPct = 72;
+                physioState = 'Tonus bun și regenerare';
+                dotY = 140;
+            } else if (day <= 15) {
+                stagePill = 'Ovulația';
+                daysRange = 'Zilele 13 – 15';
+                title = '3. Ovulația';
+                desc = 'În jurul zilei a 14-a, nivelul ridicat de estrogeni stimulează hipofiza să elibereze o cantitate mare de hormon luteinizant (LH). Sub acțiunea acestuia, ovarul eliberează ovulul matur, care este preluat de trompa uterină.';
+                bullets = [
+                    'Vârful hormonilor FSH și LH declanșează eliberarea celulei reproducătoare.',
+                    'Nivelul de estrogeni atinge valoarea maximă a lunii.',
+                    'Organismul are un tonus fizic și psihic crescut.'
+                ];
+                energyLabel = 'Ridicat';
+                energyPct = 92;
+                physioState = 'Echilibru optim & vitalitate';
+                dotY = day === 14 ? 24 : 75;
+            } else {
+                stagePill = 'Etapa secretorie';
+                daysRange = 'Zilele 16 – 28';
+                title = '4. Etapa secretorie';
+                desc = 'După ovulație, sub influența hormonului LH, se formează corpul galben care secretă <strong>progesteron</strong>. Progesteronul menține mucoasa uterină bogată în substanțe nutritive și calmează activitatea musculară a uterului.';
+                bullets = [
+                    'Progesteronul devine hormonul dominant al acestei etape.',
+                    'Mucoasa uterină este pregătită pentru fixarea unui eventual embrion.',
+                    day >= 25
+                        ? 'Spre ziua 28, nivelul hormonilor scade treptat dacă nu a avut loc fecundația.'
+                        : 'Organismul are nevoie de somn regulat și alimentație echilibrată.'
+                ];
+                energyLabel = day >= 25 ? 'Moderat – Scăzut' : 'Moderat';
+                energyPct = day >= 25 ? 48 : 65;
+                physioState = 'Fază de stabilizare și echilibru';
+                dotY = 152;
+            }
+
+            cursorDot.setAttribute('cy', dotY);
+
+            document.getElementById('cycle-stage-pill').textContent = stagePill;
+            document.getElementById('cycle-days-range').textContent = daysRange;
+            document.getElementById('cycle-stage-title').textContent = title;
+            document.getElementById('cycle-stage-desc').innerHTML = desc;
+            document.getElementById('cycle-stage-bullets').innerHTML = bullets.map(b => `<li>${b}</li>`).join('');
+            document.getElementById('energy-label').textContent = energyLabel;
+            document.getElementById('energy-bar').style.width = `${energyPct}%`;
+            document.getElementById('physio-state-label').textContent = physioState;
+        }
+
+        function setCycleDay(day) {
+            cycleSlider.value = day;
+            updateCycleView(day);
+        }
+
+        cycleSlider.addEventListener('input', (e) => updateCycleView(e.target.value));
+        updateCycleView(14);
+
+        // ==========================================
+        // 5. SECȚIUNEA 3: AFECȚIUNI FRECVENTE (FĂRĂ ONCOLOGIE)
+        // ==========================================
+        const conditionsList = [
+            {
+                id: 'sop',
+                category: 'hormonal',
+                catLabel: 'Dezechilibru hormonal',
+                badgeClass: 'bg-botanic-tealSoft text-botanic-teal border-botanic-teal/20',
+                title: 'Sindromul ovarelor polichistice (SOP)',
+                shortDesc: 'Un dezechilibru endocrin frecvent la vârsta tânără, caracterizat prin variații ale nivelului de hormoni și cicluri menstruale neregulate.',
+                causes: 'Factori genetici, sensibilitate scăzută la insulină și modificări ale raportului dintre hormonii hipofizari FSH și LH.',
+                prevention: 'Alimentație echilibrată, activitate fizică regulată, menținerea unei greutăți sănătoase și consult endocrinologic sau ginecologic periodic.'
+            },
+            {
+                id: 'tiroida',
+                category: 'hormonal',
+                catLabel: 'Dezechilibru hormonal',
+                badgeClass: 'bg-botanic-tealSoft text-botanic-teal border-botanic-teal/20',
+                title: 'Dezechilibre tiroidiene și gonadice',
+                shortDesc: 'Glanda tiroidă și gonadele comunică strâns prin intermediul hipofizei; dereglările tiroidiene pot influența ritmul ciclului menstrual și nivelul de energie.',
+                causes: 'Deficitul de iod, stresul prelungit, predispoziția autoimună sau fluctuațiile hormonale din adolescență.',
+                prevention: 'Analize uzuale de sânge recomandate de medic, aport adecvat de iod și seleniu prin alimentație și gestionarea stresului.'
+            },
+            {
+                id: 'flora',
+                category: 'infectii',
+                catLabel: 'Infecție ușor de prevenit',
+                badgeClass: 'bg-botanic-coralSoft text-botanic-coral border-botanic-coral/20',
+                title: 'Candidoza / Dezechilibre ale florei naturale',
+                shortDesc: 'Modificarea echilibrului microorganismelor benefice (lactobacilii) care protejează în mod natural mucoasele.',
+                causes: 'Administrarea de antibiotice fără protecție probiotică, produse de igienă prea agresive, lenjerie sintetică strâmtă sau scăderea imunității.',
+                prevention: 'Igienă blândă cu produse cu pH neutru/acid fiziologic, purtarea lenjeriei din bumbac și consumul de alimente bogate în probiotice.'
+            },
+            {
+                id: 'itu',
+                category: 'infectii',
+                catLabel: 'Infecție ușor de prevenit',
+                badgeClass: 'bg-botanic-coralSoft text-botanic-coral border-botanic-coral/20',
+                title: 'Infecții ale tractului urinar (ITU)',
+                shortDesc: 'Inflamații ale căilor urinare cauzate de pătrunderea bacteriilor, frecvente mai ales în sezonul rece sau în perioadele de deshidratare.',
+                causes: 'Consumul insuficient de apă, amânarea mersului la toaletă, expunerea la frig sau igiena incorectă.',
+                prevention: 'Hidratare corespunzătoare (minimum 1,5–2 litri de apă zilnic), igienă riguroasă și evitarea expunerii la temperaturi scăzute.'
+            },
+            {
+                id: 'anemie',
+                category: 'stil',
+                catLabel: 'Stil de viață',
+                badgeClass: 'bg-botanic-goldSoft text-amber-900 border-botanic-gold/30',
+                title: 'Anemie feriprivă asociată ciclului menstrual',
+                shortDesc: 'Scăderea nivelului de hemoglobină și a rezervelor de fier din organism, manifestată prin oboseală, paloare și scăderea capacității de concentrare.',
+                causes: 'Aport alimentar insuficient de fier sau pierderi menstruale mai abundente necompensate nutrițional.',
+                prevention: 'Consumul alimentelor bogate în fier (carne slabă, spanac, linte, nuci, semințe) asociate cu vitamina C pentru o absorbție optimă.'
+            },
+            {
+                id: 'stres',
+                category: 'stil',
+                catLabel: 'Stil de viață',
+                badgeClass: 'bg-botanic-goldSoft text-amber-900 border-botanic-gold/30',
+                title: 'Efectele stresului cronic și ale lipsei de somn',
+                shortDesc: 'Suprasolicitarea intelectuală și privarea de somn cresc nivelul de cortizol, perturbând semnalele transmise de hipotalamus către hipofiză.',
+                causes: 'Program haotic de somn, examene fără pauze de recuperare, exces de cofeină și sedentarism.',
+                prevention: 'Respectarea orelor de somn (7–8 ore/noapte), mișcare zilnică în aer liber și tehnici simple de organizare a timpului.'
+            }
+        ];
+
+        function renderConditions(filter = 'toate') {
+            const grid = document.getElementById('conditions-grid');
+            const items = filter === 'toate' ? conditionsList : conditionsList.filter(c => c.category === filter);
+
+            grid.innerHTML = items.map(item => `
+                <article class="bg-cream/55 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-botanic-teal/35 shadow-xs hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold border ${item.badgeClass} mb-4">
+                            ${item.catLabel}
+                        </span>
+                        <h3 class="font-serif text-xl font-bold text-botanic-teal group-hover:text-botanic-coral transition-colors mb-2.5">
+                            ${item.title}
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            ${item.shortDesc}
+                        </p>
+                    </div>
+                    <button onclick="openConditionModal('${item.id}')" class="w-full py-3 px-4 rounded-xl bg-white border border-slate-200 text-xs font-bold text-botanic-teal group-hover:bg-botanic-teal group-hover:text-white group-hover:border-botanic-teal transition-all flex items-center justify-center gap-2 no-print">
+                        <span>Vezi cauze și prevenție</span>
+                        <span>→</span>
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        function filterConditions(cat, btn) {
+            document.querySelectorAll('.cond-filter-btn').forEach(b => {
+                b.classList.remove('bg-botanic-teal', 'text-white', 'shadow-xs');
+                b.classList.add('bg-cream', 'text-slate-600');
+            });
+            btn.classList.remove('bg-cream', 'text-slate-600');
+            btn.classList.add('bg-botanic-teal', 'text-white', 'shadow-xs');
+            renderConditions(cat);
+        }
+
+        function openConditionModal(id) {
+            const item = conditionsList.find(c => c.id === id);
+            if (!item) return;
+
+            document.getElementById('condition-modal-body').innerHTML = `
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${item.badgeClass}">
+                    ${item.catLabel}
+                </span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-botanic-teal">
+                    ${item.title}
+                </h3>
+                <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+                    <div class="p-4 rounded-2xl bg-cream/70 border border-slate-200/70">
+                        <h4 class="font-bold text-botanic-teal uppercase text-xs tracking-wider mb-1">Ce este?</h4>
+                        <p>${item.shortDesc}</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-botanic-coralSoft/50 border border-botanic-coral/15">
+                        <h4 class="font-bold text-botanic-coral uppercase text-xs tracking-wider mb-1">Cauze frecvente</h4>
+                        <p>${item.causes}</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80">
+                        <h4 class="font-bold text-emerald-800 uppercase text-xs tracking-wider mb-1">Cum se previne?</h4>
+                        <p>${item.prevention}</p>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('condition-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConditionModal() {
+            const modal = document.getElementById('condition-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('condition-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'condition-modal') closeConditionModal();
+        });
+
+        renderConditions();
+
+        // ==========================================
+        // 6. SECȚIUNEA 4: CHECKLIST 6 OBICEIURI SĂNĂTOASE
+        // ==========================================
+        const healthyHabits = [
+            'Beau cel puțin 1,5 – 2 litri de apă zilnic pentru o hidratare optimă.',
+            'Dorm 7 – 8 ore pe noapte pentru a susține echilibrul hormonal.',
+            'Folosesc produse de igienă blânde și port lenjerie din bumbac.',
+            'Includ zilnic în alimentație fructe, legume și surse naturale de fier.',
+            'Fac mișcare sau sport cel puțin 30 de minute pe zi.',
+            'Mă informez din surse medicale sigure și merg la controale de rutină.'
+        ];
+
+        function renderHabitsChecklist() {
+            const container = document.getElementById('healthy-habits-list');
+            container.innerHTML = healthyHabits.map((habit, idx) => `
+                <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-botanic-teal/40 shadow-2xs cursor-pointer transition-all select-none">
+                    <input type="checkbox" onchange="updateHabitsScore()" class="habit-checkbox mt-0.5 w-5 h-5 rounded-md accent-botanic-teal cursor-pointer shrink-0">
+                    <span class="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
+                        <strong class="text-botanic-teal">0${idx + 1}.</strong> ${habit}
+                    </span>
+                </label>
+            `).join('');
+        }
+
+        function updateHabitsScore() {
+            const checkboxes = document.querySelectorAll('.habit-checkbox');
+            const total = checkboxes.length;
+            const checked = Array.from(checkboxes).filter(c => c.checked).length;
+            const pct = Math.round((checked / total) * 100);
+
+            document.getElementById('guide-score-text').textContent = `${checked} / ${total} (${pct}%)`;
+            document.getElementById('guide-progress-bar').style.width = `${pct}%`;
+
+            const fb = document.getElementById('guide-feedback');
+            if (checked === 0) {
+                fb.textContent = 'Începe prin a bifa obiceiurile pe care le respecți deja!';
+            } else if (checked <= 3) {
+                fb.textContent = 'Un început foarte bun! Fiecare obicei sănătos contribuie la echilibrul tău zilnic.';
+            } else if (checked < 6) {
+                fb.textContent = 'Felicitări! Ai un stil de viață echilibrat. Mai ai doar un pas până la scorul maxim.';
+            } else {
+                fb.innerHTML = '<strong class="text-emerald-700">Excelent (6/6)!</strong> Respecți toate regulile esențiale de prevenție și îngrijire a sănătății.';
+            }
+        }
+
+        renderHabitsChecklist();
+
+        // ==========================================
+        // 7. SECȚIUNEA 5: MINI-QUIZ CLASA A XII-A (6 ÎNTREBĂRI)
+        // ==========================================
+        const quizQuestions = [
+            {
+                q: '1. Ce glandă endocrină secretă hormonii FSH și LH, care coordonează activitatea gonadelor?',
+                options: [
+                    'Glanda tiroidă',
+                    'Adenohipofiza (lobul anterior al hipofizei)',
+                    'Glandele suprarenale',
+                    'Epifiza'
+                ],
+                correct: 1,
+                explanation: 'Adenohipofiza secretă hormonii gonadotropi FSH (foliculostimulant) și LH (luteinizant), sub controlul hipotalamusului.'
+            },
+            {
+                q: '2. De ce ovarele și testiculele sunt considerate glande mixte?',
+                options: [
+                    'Deoarece sunt situate în perechi',
+                    'Deoarece produc atât gameți (funcție exocrină), cât și hormoni (funcție endocrină)',
+                    'Deoarece funcționează doar în timpul somnului',
+                    'Deoarece nu sunt influențate de sistemul nervos'
+                ],
+                correct: 1,
+                explanation: 'Glandele mixte au dublă secreție: exocrină (formarea celulelor reproducătoare) și endocrină (eliberarea hormonilor direct în sânge).'
+            },
+            {
+                q: '3. Care este durata medie fiziologică a unui ciclu menstrual standard?',
+                options: [
+                    '14 zile',
+                    '28 de zile (cu variații normale între 21 și 35 de zile)',
+                    '45 de zile',
+                    '7 zile'
+                ],
+                correct: 1,
+                explanation: 'Un ciclu menstrual standard durează în medie 28 de zile, ovulația având loc în jurul zilei a 14-a.'
+            },
+            {
+                q: '4. Care este rolul principal al progesteronului în a doua jumătate a ciclului menstrual (etapa secretorie)?',
+                options: [
+                    'Declanșează etapa menstruală încă din ziua 15',
+                    'Menține mucoasa uterină pregătită și bogată în substanțe nutritive',
+                    'Stimulează secreția de adrenalină',
+                    'Scade temperatura corpului cu 2°C'
+                ],
+                correct: 1,
+                explanation: 'Progesteronul, secretat de corpul galben după ovulație, menține mucoasa uterină îngroșată și vascularizată.'
+            },
+            {
+                q: '5. Ce hormon este produs de testicule și determină dezvoltarea caracterelor sexuale secundare masculine?',
+                options: [
+                    'Estrogenul',
+                    'Testosteronul',
+                    'Prolactina',
+                    'Insulina'
+                ],
+                correct: 1,
+                explanation: 'Testosteronul este principalul hormon androgen, esențial pentru dezvoltarea masei musculare, a sistemului osos și a spermatogenezei.'
+            },
+            {
+                q: '6. Cum influențează somnul regulat și gestionarea stresului sănătatea sistemului reproducător?',
+                options: [
+                    'Nu au nicio legătură cu sistemul endocrin',
+                    'Mențin echilibrul axei hipotalamus–hipofiză–gonade și previn dereglările hormonale',
+                    'Opresc complet secreția hormonilor hipofizari',
+                    'Scad capacitatea de concentrare'
+                ],
+                correct: 1,
+                explanation: 'Stresul cronic și lipsa somnului cresc cortizolul, care poate perturba ritmul normal al hormonilor secretați de hipotalamus și hipofiză.'
+            }
+        ];
+
+        let qIndex = 0;
+        let qScore = 0;
+        let qAnswered = false;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (qIndex >= quizQuestions.length) {
+                const pct = Math.round((qScore / quizQuestions.length) * 100);
+                let badge = pct >= 80 ? 'Rezultat Excelent!' : (pct >= 50 ? 'Rezultat Bun!' : 'Mai exersează!');
+                container.innerHTML = `
+                    <div class="text-center py-6 space-y-5">
+                        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-botanic-tealSoft text-botanic-teal font-serif text-3xl font-bold border-2 border-botanic-teal/20">
+                            ${qScore}/${quizQuestions.length}
+                        </div>
+                        <div>
+                            <span class="px-3.5 py-1 rounded-full bg-botanic-goldSoft text-amber-900 text-xs font-bold uppercase tracking-wider border border-botanic-gold/30">
+                                ${badge}
+                            </span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-botanic-teal mt-3">
+                                Ai obținut ${pct}% la Mini-Quiz
+                            </h3>
+                            <p class="text-slate-600 text-sm max-w-md mx-auto mt-2">
+                                Felicitări pentru parcurgerea proiectului de Biologie realizat de <strong>Grigore Briana-Emilia</strong> (Clasa a XII-a D).
+                            </p>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-7 py-3.5 rounded-2xl bg-botanic-teal text-white font-semibold text-sm hover:bg-botanic-coral transition-colors shadow-sm no-print">
+                            Reia Testul
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            qAnswered = false;
+            const item = quizQuestions[qIndex];
+
+            container.innerHTML = `
+                <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100">
+                    <span class="text-xs font-bold uppercase tracking-wider text-botanic-coral">
+                        Întrebarea ${qIndex + 1} din ${quizQuestions.length}
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-cream text-botanic-teal text-xs font-bold">
+                        Scor: ${qScore} / ${quizQuestions.length}
+                    </span>
+                </div>
+
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-botanic-teal mb-6 leading-snug">
+                    ${item.q}
+                </h3>
+
+                <div class="space-y-3">
+                    ${item.options.map((opt, idx) => `
+                        <button onclick="checkQuizOption(${idx})" class="q-opt-btn w-full text-left p-4 rounded-2xl bg-cream/70 hover:bg-white border border-slate-200/90 hover:border-botanic-teal/50 transition-all flex items-center gap-3.5 text-sm sm:text-base font-medium text-slate-700">
+                            <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-botanic-teal shrink-0">
+                                ${String.fromCharCode(65 + idx)}
+                            </span>
+                            <span>${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div id="q-explanation" class="hidden mt-6 p-4 rounded-2xl border text-sm leading-relaxed"></div>
+
+                <div class="mt-6 flex justify-end">
+                    <button id="q-next-btn" onclick="nextQuizStep()" class="hidden px-6 py-3 rounded-xl bg-botanic-teal text-white font-semibold text-sm hover:bg-botanic-tealLight transition-all shadow-xs">
+                        ${qIndex === quizQuestions.length - 1 ? 'Vezi Rezultatul' : 'Următoarea Întrebare →'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function checkQuizOption(selectedIdx) {
+            if (qAnswered) return;
+            qAnswered = true;
+
+            const item = quizQuestions[qIndex];
+            const isCorrect = selectedIdx === item.correct;
+            if (isCorrect) qScore++;
+
+            const btns = document.querySelectorAll('.q-opt-btn');
+            btns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-white', 'hover:border-botanic-teal/50');
+                if (idx === item.correct) {
+                    btn.classList.remove('bg-cream/70', 'border-slate-200/90');
+                    btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('bg-cream/70', 'border-slate-200/90');
+                    btn.classList.add('bg-botanic-coralSoft', 'border-botanic-coral', 'text-rose-950');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            const expBox = document.getElementById('q-explanation');
+            expBox.classList.remove('hidden');
+            if (isCorrect) {
+                expBox.className = 'mt-6 p-4 rounded-2xl border bg-emerald-50/80 border-emerald-200 text-emerald-900 text-sm leading-relaxed';
+                expBox.innerHTML = `<strong>✓ Corect!</strong> ${item.explanation}`;
+            } else {
+                expBox.className = 'mt-6 p-4 rounded-2xl border bg-botanic-coralSoft/80 border-botanic-coral/30 text-slate-800 text-sm leading-relaxed';
+                expBox.innerHTML = `<strong class="text-botanic-coral">✕ Răspuns incorect.</strong> ${item.explanation}`;
+            }
+
+            document.getElementById('q-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizStep() {
+            qIndex++;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            qIndex = 0;
+            qScore = 0;
+            renderQuiz();
+        }
+
+        renderQuiz();
+    </script>
+</body>
+</html>
